@@ -121,3 +121,22 @@ plt.title("Top 10 Food Categories")
 plt.xlabel("Food Type")
 plt.ylabel("Restaurant Count")
 plt.show()
+
+corr = df[["Price", "Avg ratings", "Total ratings", "Delivery time"]].corr()
+
+plt.figure(figsize=(9,6))
+sns.heatmap(corr, annot=True, fmt=".2f", cmap="YlOrRd")
+plt.title("Swiggy Correlation Heatmap")
+plt.show()
+
+plt.figure(figsize=(8,5))
+sns.scatterplot(data=df, x="Delivery time", y="Avg ratings")
+plt.title("Delivery Time vs Average Rating")
+plt.show()
+
+plt.figure(figsize=(8,5))
+sns.histplot(df["Price"], bins=30, kde=True)
+plt.title("Restaurant Price Distribution")
+plt.xlabel("Price")
+plt.ylabel("Number of Restaurants")
+plt.show()
